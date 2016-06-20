@@ -45,8 +45,7 @@ After all the reworking of the code and my robot the final code I got is:
 
    long distance;
    distance = measureDistance ();
-   Serial.print (distance);
-   Serial.println ("cm");
+ 
 
      // check validity of distance
      if (distance >= 200 || distance <= 0) {
@@ -66,7 +65,6 @@ After all the reworking of the code and my robot the final code I got is:
            goForward (500);
          }
          else {
-           Serial.println ("go to the light");
            turnRight (200);
            goForward (500);
          }
@@ -83,8 +81,7 @@ After all the reworking of the code and my robot the final code I got is:
 
    void goForward (int timeToMove) {
      //Go Forward fora certain abmount of time
-     Serial.print ("Move forward for ");
-     Serial.println (timeToMove); //both motors go forward
+    
      digitalWrite (in1, HIGH);
      digitalWrite (in2, LOW);
      digitalWrite (enable1, HIGH);
@@ -95,8 +92,6 @@ After all the reworking of the code and my robot the final code I got is:
    }
 
     void turnLeft (int timeToMove) {
-     Serial.print ("turn left for ");
-     Serial.println (timeToMove);
      digitalWrite (in1, HIGH);
      digitalWrite (in2, LOW);
      analogWrite (enable1, 200);
@@ -107,8 +102,6 @@ After all the reworking of the code and my robot the final code I got is:
    }
 
    void turnRight (int timeToMove) {
-     Serial.print ("turn right for ");
-     Serial.println (timeToMove);
      digitalWrite (in1, HIGH);
      digitalWrite (in2, LOW);
      analogWrite (enable1, 150);
@@ -119,8 +112,6 @@ After all the reworking of the code and my robot the final code I got is:
    }
 
     void stopRobot (int timeToMove) {
-      Serial.print ("stop for ");
-      Serial.println (timeToMove); //both motors stop
       digitalWrite (in1, LOW);
       digitalWrite (in2, LOW);
       digitalWrite (enable1, LOW);
@@ -132,8 +123,6 @@ After all the reworking of the code and my robot the final code I got is:
 
     void goReverse (int timeToMove) {
      //Go backward for a certain abmount of time
-     Serial.print ("Move backwards for ");
-     Serial.println (timeToMove); //both motors go in reverse
      digitalWrite (in1, LOW);
      digitalWrite (in2, HIGH);
      digitalWrite (enable1, HIGH);
